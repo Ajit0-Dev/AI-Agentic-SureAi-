@@ -31,13 +31,15 @@ For deeper workflow and failover details, see:
 
 ## 🛠️ Tech Stack
 
+- **Frontend:** React 19, Vite, Tailwind CSS v4, Shadcn/UI (Radix primitives), Lucide React, Nginx
 - **Backend:** Python, Flask, FastAPI, SQLAlchemy, Pydantic
 - **LLM & Agents:** Google GenAI (`gemini-2.5-flash` / Gemini CLI), OpenAI, MCP (`mcp>=0.1.0`)
 - **Testing & Automation:** pytest, Selenium
 - **Storage & Infra:** SQLite, Docker, Docker Compose
 
-## 🚀 Quick Start (Backend)
+## 🚀 Quick Start
 
+### Backend
 ```bash
 cd bmad_backend
 python -m venv .venv
@@ -52,18 +54,34 @@ Create a `.env` file in `bmad_backend/` with your required LLM API keys (e.g. `G
 python src/main.py
 ```
 
+### Frontend
+```bash
+cd bmad_frontend
+npm install
+npm run dev
+```
+
 ### Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-> **Note:** Configure your `.env` and ensure a valid frontend build directory is provided before building the `frontend` service in `docker-compose.yml`.
+> **Note:** Configure your `.env` files before running Compose (`frontend` serves on port `5005`, `backend` on port `5006`).
 
 ## 📁 Repository Structure
 
 ```text
 SUreAI/
+├── bmad_frontend/         # React 19 + Vite + Tailwind v4 + Shadcn/UI control center
+│   ├── src/
+│   │   ├── components/    # Chat, Agent, Workflow, MCP, Provider & Task Monitor UI
+│   │   ├── config/        # Environment & JobPro config
+│   │   ├── context/       # AuthContext
+│   │   └── services/      # authService & jobProService
+│   ├── nginx.conf
+│   ├── package.json
+│   └── vite.config.js
 ├── bmad_backend/          # Orchestrator API, workflows, agents, LLM clients & MCP handlers
 │   ├── src/
 │   │   ├── agents/        # Specialized agent definitions
