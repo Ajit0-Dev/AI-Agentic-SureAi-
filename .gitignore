@@ -1,0 +1,52 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+gemini_api_keys.json
+instance/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Node / IDE / OS
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime data, agent workspaces & logs
+.sureai/
+volumes/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.zip
+*.backup
+*.backup*
+*.clean
+bmad_backend/src/surequoder/chats/
+bmad_backend/src/surequoder/workspace/
+api_output.txt
+db_output.txt
+status_output.txt
+verify_out.txt
+output*.txt
+test_mcp_*.txt
+mcp_event_timeline*.txt
+
+# Duplicate folder copy (bmad_frontend mirrors bmad_backend on local disk)
+bmad_frontend/
+
+# Local generated HTML & personal interview prep
+PROJECT_DOCUMENTATION.html
+documentation/SUreAI_Project_Documentation_And_Interview_QA.md

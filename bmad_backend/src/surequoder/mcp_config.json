@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "io8": {
+            "url": "http://157.66.191.31:4001/sse",
+            "type": "sse"
+        }
+    }
+}

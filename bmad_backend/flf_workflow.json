@@ -1,0 +1,16 @@
+{
+    "name": "FLF Code",
+    "description": "Generate code snippets for specialized data types using FLF Code Generator Agent",
+    "agent_sequence": [
+        "flf_code_gen"
+    ],
+    "agent_models": [
+        null
+    ],
+    "agent_temperatures": [
+        null
+    ],
+    "agent_clis": [
+        "gemini"
+    ]
+}

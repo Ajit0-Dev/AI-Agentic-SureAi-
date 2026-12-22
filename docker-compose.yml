@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./bmad_backend
+      dockerfile: ../Dockerfile_backend
+    container_name: sureai-backend
+    restart: unless-stopped
+
+    ports:
+      - "5006:5006"
+
+    volumes:
+      - ./bmad_backend/volumes:/app/volumes
+      - ./bmad_backend/instance:/app/instance
+
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      # GEMINI_API_KEY: ${GEMINI_API_KEY}
+
+    command: python src/main.py
+
+
+  frontend:
+    build:
+      context: ./bmad_frontend
+      dockerfile: ../Dockerfile_frontend
+    container_name: sureai-frontend
+    restart: unless-stopped
+
+    ports:
+      - "5005:80"
+
+    depends_on:
+      - backend
